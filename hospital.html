@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja Nacional de Salud - Sucre, Bolivia</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+        body{background:#f4f6f8;color:#333}
+        .top-bar{background:#1a3a6e;color:#fff;padding:8px 0;font-size:13px}
+        .top-bar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+        .top-bar span{margin-right:15px}
+        header{background:linear-gradient(135deg,#1a3a6e 0%,#2c5aa0 100%);color:#fff;padding:25px 0}
+        .header-content{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+        .logo{width:70px;height:70px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px}
+        .logo-text h1{font-size:26px;font-weight:700}
+        .logo-text p{font-size:14px;opacity:.9;margin-top:3px}
+        nav{background:#c41e3a;position:sticky;top:0;z-index:100}
+        nav ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap}
+        nav a{color:#fff;text-decoration:none;padding:14px 22px;display:block;font-weight:500;transition:.3s}
+        nav a:hover,nav a.active{background:#a01830}
+        .hero{background:linear-gradient(rgba(26,58,110,.85),rgba(26,58,110,.85)),url('https://kimi-web-img.moonshot.cn/img/cdn.correodelsur.com/34aacb85075db4c0ecbeb4b85797fb1cfc6aef1d.jpg');background-size:cover;background-position:center;color:#fff;text-align:center;padding:100px 20px}
+        .hero h2{font-size:36px;margin-bottom:15px}
+        .hero p{font-size:18px;max-width:600px;margin:0 auto;opacity:.95}
+        .btn{background:#c41e3a;color:#fff;border:none;padding:12px 28px;border-radius:25px;cursor:pointer;font-size:15px;font-weight:500;transition:.3s;display:inline-block;text-decoration:none;margin-top:15px}
+        .btn:hover{background:#a01830}
+        .services{padding:50px 0}
+        .section-title{text-align:center;margin-bottom:35px}
+        .section-title h2{font-size:28px;color:#1a3a6e}
+        .section-title p{color:#718096;margin-top:8px}
+        .services-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+        .service-card{background:#fff;border-radius:12px;padding:25px;text-align:center;box-shadow:0 4px 6px rgba(0,0,0,.07);transition:.3s}
+        .service-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,.12)}
+        .service-icon{font-size:40px;margin-bottom:12px}
+        .service-card h3{color:#1a3a6e;margin-bottom:8px;font-size:18px}
+        .service-card p{color:#718096;font-size:14px;line-height:1.5}
+        .info-section{background:#fff;padding:50px 0;margin:30px 0}
+        .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center}
+        .info-text h2{color:#1a3a6e;font-size:26px;margin-bottom:15px}
+        .info-text p{color:#555;line-height:1.7;margin-bottom:10px}
+        .info-text ul{list-style:none;margin-top:15px}
+        .info-text li{padding:6px 0;color:#555;padding-left:20px;position:relative}
+        .info-text li::before{content:"✓";position:absolute;left:0;color:#c41e3a;font-weight:bold}
+        .info-img{width:100%;height:280px;object-fit:cover;border-radius:12px}
+        .stats{background:linear-gradient(135deg,#1a3a6e 0%,#2c5aa0 100%);color:#fff;padding:50px 0}
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;text-align:center}
+        .stat-item h3{font-size:36px;margin-bottom:5px}
+        .stat-item p{font-size:15px;opacity:.9}
+        .news{padding:50px 0}
+        .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+        .news-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 6px rgba(0,0,0,.07)}
+        .news-img{width:100%;height:180px;object-fit:cover;display:block}
+        .news-body{padding:18px}
+        .news-body h3{color:#1a3a6e;font-size:17px;margin-bottom:8px}
+        .news-body p{color:#718096;font-size:14px;line-height:1.5}
+        .news-date{display:inline-block;margin-top:10px;font-size:12px;color:#a0aec0;background:#edf2f7;padding:4px 12px;border-radius:12px}
+        .contact{background:#fff;padding:50px 0}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+        .contact-info h3{color:#1a3a6e;margin-bottom:15px;font-size:20px}
+        .contact-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:18px}
+        .contact-icon{font-size:22px}
+        .contact-item div h4{color:#333;font-size:15px;margin-bottom:3px}
+        .contact-item div p{color:#718096;font-size:14px}
+        .map-img{width:100%;height:250px;object-fit:cover;border-radius:12px}
+        footer{background:#1a202c;color:#a0aec0;padding:40px 0 20px}
+        .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px;margin-bottom:30px}
+        .footer-section h4{color:#fff;margin-bottom:15px;font-size:17px}
+        .footer-section p,.footer-section a{color:#a0aec0;text-decoration:none;font-size:14px;line-height:1.8}
+        .footer-section a:hover{color:#fff}
+        .footer-bottom{border-top:1px solid #2d3748;padding-top:20px;text-align:center;font-size:13px}
+        .container{max-width:1100px;margin:0 auto;padding:0 20px}
+        @media(max-width:768px){.hero h2{font-size:26px}.header-content{justify-content:center;text-align:center}}
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div><span>📞 Línea gratuita: 800-10-4444</span><span>🌐 www.cns.gob.bo</span></div>
+        <div><span>📍 Sucre, Chuquisaca - Bolivia</span></div>
+    </div>
+</div>
+
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">🏥</div>
+            <div class="logo-text">
+                <h1>Caja Nacional de Salud</h1>
+                <p>Departamento de Sucre - Chuquisaca, Bolivia</p>
+                <p style="font-size:12px;opacity:.8">Entidad Autónoma de Seguridad Social de Corto Plazo</p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#" class="active">Inicio</a></li>
+        <li><a href="#">Institucional</a></li>
+        <li><a href="#">Servicios</a></li>
+        <li><a href="#">Afiliados</a></li>
+        <li><a href="#">Trámites</a></li>
+        <li><a href="#">Hospitales</a></li>
+        <li><a href="#">Noticias</a></li>
+        <li><a href="#">Contacto</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <h2>Salud y Bienestar para Todos</h2>
+    <p>La Caja Nacional de Salud del Departamento de Sucre garantiza atención médica integral y de calidad para todos los trabajadores afiliados y sus familias.</p>
+    <a href="#" class="btn">Consulta tu Afiliación</a>
+</section>
+
+<section class="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>Nuestros Servicios</h2>
+            <p>Atención médica integral para nuestros afiliados</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🩺</div>
+                <h3>Atención Médica</h3>
+                <p>Consulta general, especialidades y emergencias las 24 horas en nuestras unidades de salud.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💊</div>
+                <h3>Farmacia</h3>
+                <p>Medicamentos gratuitos y con descuento para afiliados en nuestras farmacias institucionales.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔬</div>
+                <h3>Laboratorio</h3>
+                <p>Análisis clínicos, de imagenología y estudios especializados con tecnología moderna.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Hospitalización</h3>
+                <p>Internación, cirugías y cuidados intensivos en el Hospital de la CNS Sucre.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">👶</div>
+                <h3>Maternidad</h3>
+                <p>Atención prenatal, parto y control del recién nacido con programas de salud materna.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">♿</div>
+                <h3>Rehabilitación</h3>
+                <p>Fisioterapia, terapia ocupacional y rehabilitación integral para afiliados.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <div class="container">
+        <div class="info-grid">
+            <div class="info-text">
+                <h2>Hospital de Chuquisaca - CNS</h2>
+                <p>El Hospital de Chuquisaca, dependiente de la Caja Nacional de Salud, es la principal unidad de salud de tercer nivel del departamento. Brinda atención especializada a miles de afiliados de Sucre y zonas aledañas.</p>
+                <ul>
+                    <li>Atención en 25 especialidades médicas</li>
+                    <li>Unidad de cuidados intensivos</li>
+                    <li>Centro quirúrgico con tecnología moderna</li>
+                    <li>Servicio de emergencias las 24 horas</li>
+                    <li>Consulta externa y hospitalización</li>
+                </ul>
+                <a href="#" class="btn">Más Información</a>
+            </div>
+            <img src="https://kimi-web-img.moonshot.cn/img/cdn.correodelsur.com/58b18b57eb829c50de83e2db0299f21b09b30863.jpg" alt="Hospital de Chuquisaca" class="info-img">
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item"><h3>45,000+</h3><p>Afiliados en Sucre</p></div>
+            <div class="stat-item"><h3>12</h3><p>Unidades de Salud</p></div>
+            <div class="stat-item"><h3>350+</h3><p>Profesionales Médicos</p></div>
+            <div class="stat-item"><h3>24/7</h3><p>Emergencias</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="news">
+    <div class="container">
+        <div class="section-title">
+            <h2>Noticias y Comunicados</h2>
+            <p>Información relevante para nuestros afiliados</p>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.correodelsur.com/620792c7a707a0b99a8e06b78a6d24940abb9bc4.jpg" alt="Nueva unidad oncológica" class="news-img">
+                <div class="news-body">
+                    <h3>Nueva Unidad Oncológica para Afiliados CNS</h3>
+                    <p>Inauguramos moderna unidad de oncología con equipamiento de última generación para el tratamiento de afiliados.</p>
+                    <span class="news-date">📅 4 Diciembre 2025</span>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.correodelsur.com/24c8a6c4dbb65d02f1b0795ec1cc66be44a4ae7b.jpg" alt="Hospital Materno Infantil" class="news-img">
+                <div class="news-body">
+                    <h3>Hospital Materno Infantil con 60% de Avance</h3>
+                    <p>Continúan las obras del nuevo Hospital Materno Infantil con modernas instalaciones para la atención de madres y niños.</p>
+                    <span class="news-date">📅 22 Marzo 2026</span>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://kimi-web-img.moonshot.cn/img/vf-org-media.s3.us-east-2.amazonaws.com/15acd543c0317f307f82f65e3380be47b8a0ef38" alt="Hospital Dr. Jaime Mendoza" class="news-img">
+                <div class="news-body">
+                    <h3>Hospital Dr. Jaime Mendoza - CNS</h3>
+                    <p>El Hospital CNS N° 1 Dr. Jaime Mendoza continúa brindando atención médica integral a la población asegurada de Sucre.</p>
+                    <span class="news-date">📅 15 Junio 2026</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contacto y Ubicación</h2>
+            <p>Estamos para atenderte</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Dirección</h4>
+                        <p>Calle Dalence N° 152, entre Calvo y Nicolás Ortiz<br>Sucre, Chuquisaca, Bolivia</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <h4>Teléfonos</h4>
+                        <p>(+591) 4-645-1234 / 4-645-5678<br>Línea gratuita: 800-10-4444</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <h4>Correo Electrónico</h4>
+                        <p>sucre@cns.gob.bo<br>atencion.afiliado@cns.gob.bo</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🕐</div>
+                    <div>
+                        <h4>Horario de Atención</h4>
+                        <p>Lunes a Viernes: 07:30 - 16:30<br>Emergencias: 24 horas</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 style="color:#1a3a6e;margin-bottom:15px;font-size:20px">Nuestras Instalaciones</h3>
+                <img src="https://kimi-web-img.moonshot.cn/img/cdn.correodelsur.com/34aacb85075db4c0ecbeb4b85797fb1cfc6aef1d.jpg" alt="Hospital de Chuquisaca" class="map-img">
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-section">
+                <h4>Caja Nacional de Salud</h4>
+                <p>Entidad Autónoma de Seguridad Social de Corto Plazo del Estado Plurinacional de Bolivia, encargada de brindar servicios de salud a los trabajadores afiliados.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Enlaces Rápidos</h4>
+                <p><a href="#">Consulta de Afiliación</a></p>
+                <p><a href="#">Agenda tu Cita</a></p>
+                <p><a href="#">Trámites en Línea</a></p>
+                <p><a href="#">Farmacias CNS</a></p>
+                <p><a href="#">Red de Hospitales</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Red Nacional CNS</h4>
+                <p><a href="#">Sede Nacional - La Paz</a></p>
+                <p><a href="#">Santa Cruz</a></p>
+                <p><a href="#">Cochabamba</a></p>
+                <p><a href="#">Oruro</a></p>
+                <p><a href="#">Potosí</a></p>
+                <p><a href="#">Tarija</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Síguenos</h4>
+                <p><a href="#">Facebook</a></p>
+                <p><a href="#">Twitter / X</a></p>
+                <p><a href="#">Instagram</a></p>
+                <p><a href="#">YouTube</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Caja Nacional de Salud (CNS) - Departamento de Sucre, Chuquisaca, Bolivia</p>
+            <p style="margin-top:5px">Estado Plurinacional de Bolivia | Todos los derechos reservados</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
